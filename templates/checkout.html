@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Checkout</h2>
+{% if not items %}
+  <p>Your cart is empty. <a href="{{ url_for('catalog') }}">Browse the catalog</a>.</p>
+{% else %}
+  <p><strong>Order summary</strong> — {{ items|length }} item(s), subtotal ${{ '%.2f'|format(subtotal) }}</p>
+  <form method="post">
+    <div class="grid">
+      <label>Full name
+        <input type="text" name="name" required placeholder="Your name">
+      </label>
+      <label>Email
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" required placeholder="+855 12 345 678">
+      </label>
+    </div>
+    <label>Shipping address
+      <textarea name="address" rows="3" required placeholder="Street, City, Province, ZIP"></textarea>
+    </label>
+    <button type="submit">Place order</button>
+  </form>
+{% endif %}
+{% endblock %}
